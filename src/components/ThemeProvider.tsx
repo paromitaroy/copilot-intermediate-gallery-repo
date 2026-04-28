@@ -17,7 +17,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('system');
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('light');
 
-  // Read stored preference on mount
+  // Read stored preference on mount.
+  // 'system' is never written to localStorage (see setTheme below), so
+  // only 'light' and 'dark' are valid values here.
   useEffect(() => {
     const stored = localStorage.getItem('theme') as Theme | null;
     if (stored === 'light' || stored === 'dark') {
